@@ -1,0 +1,39 @@
+{
+  "name": "lufscan",
+  "version": "1.0.0",
+  "description": "LUFScan \u2014 EBU R128 / ITU-R BS.1770-4 Loudness Analyzer",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "build": "electron-builder --mac --arm64"
+  },
+  "build": {
+    "appId": "com.julienbourson.lufscan",
+    "productName": "LUFScan",
+    "files": [
+      "index.html",
+      "main.js",
+      "preload.js",
+      "assets/**"
+    ],
+    "mac": {
+      "category": "public.app-category.music",
+      "target": [
+        {
+          "target": "dmg",
+          "arch": [
+            "arm64"
+          ]
+        }
+      ]
+    },
+    "dmg": {
+      "title": "LUFScan"
+    },
+    "copyright": "Copyright \u00a9 2026 Julien Bourson"
+  },
+  "devDependencies": {
+    "electron": "^29.0.0",
+    "electron-builder": "^24.0.0"
+  }
+}
